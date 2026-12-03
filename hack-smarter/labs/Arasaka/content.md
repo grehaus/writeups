@@ -195,7 +195,7 @@ $ certipy-ad find -u 'soulkiller.svc@hacksmarter.local' -p 'xxxxxxxx' -dc-ip 10.
       ESC1                              : Enrollee supplies subject and template allows client authentication.
 ```
 
-We see the `AI_Takeover` template is vulnerable to ESC1. We can also find the enrollment rights include the soulkiller.svc account, which we now own. There is a great article [here] that walks you through step by step how to exploit this.
+We see the `AI_Takeover` template is vulnerable to ESC1. We can also find the enrollment rights include the soulkiller.svc account, which we now own. There is a great article [here](https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation) that walks you through step by step how to exploit this.
 
 First, we need to find a user to impersonate. Looking back at Bloodhound, `the_emperor` account stands out. 
 ![Domain admins.](./images/admins.png)
