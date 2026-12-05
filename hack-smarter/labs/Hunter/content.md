@@ -22,10 +22,9 @@ The reset password function only asks for a username. Looking back at our briefi
 ![The Intruder function in Burp Suite.](./images/sniper.png)
 
 We can run the sniper attack which run a single wordlist against a single field. After letting the attack run for some time, we notice something interesting.
-![A significantly higher responce time.](./images/pwn.png)
+![A significantly higher response time.](./images/sniper.png)
 
 One of the users has a significantly higher response time. This indicates that user **is** a valid user. Why does this indicate this user is valid? We see all responses and reponse size is identical. The only thing different about these requests is the response time. The response time is a subtle indicator that the backend of the application has successfully retrieved the user we passed to it and tried to look up the user information. Why does this matter, and how can we infer that this user exists? Suppose you are a new hire at a company (in this instance, the pentester testing the security of the company) and you approach the front desk. You ask the front desk where a certain employee is (querying the database to see if a user exists). The front desk (the database) checks their records for that name. They know all the employees who currently work for the company, so if you ask about an employee who **doesn't** work there, they immediately know that, that person does not exist. However, if you ask about a person that does exist, they have to computer where that person resides. That is akin to the logic that happens when asking the web app who does and doesn't exist. Looking at the responses from our Intruder attack we see one that stands out.
-![Significantly larger response size.](./images/user.png)
 
 We can see that the `joey` user has a larger response time than everyone else. This is because we asked the front desk if the user joey exists, and they confirmed and had to look up joey's information. 
 
