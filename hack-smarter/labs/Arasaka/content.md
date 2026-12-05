@@ -49,7 +49,7 @@ PORT      STATE SERVICE       REASON          VERSION
 
 Looking at the port scan, nothing out of the normal jumps out. We can start by going through our Active Directory checklist.
 
-## [02] Verifying Initla Credentials and Gathering Bloodhound Data
+## [02] Verifying Initial Credentials and Gathering Bloodhound Data
 
 We are given an initial set of credentials to start the engagement. First, let's verify the credentials are valid.
 ```bash
